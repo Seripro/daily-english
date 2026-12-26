@@ -120,3 +120,15 @@ Source: ニュース記事のURL
 | DBスキーマ                           | 実装設計時             |
 | API・Webhook設計                     | 実装設計時             |
 | ディレクトリ構成                     | 実装設計時             |
+
+## **11. テーブル定義**
+
+### **message テーブル**
+
+| カラム名   | 型      | 制約             | 説明                         |
+| ---------- | ------- | ---------------- | ---------------------------- |
+| id         | INTEGER | PK, NOT NULL     | 配信ID（自動採番・配信番号） |
+| date       | TEXT    | UNIQUE, NOT NULL | 配信日（`YYYY-MM-DD` / JST） |
+| title      | TEXT    | NOT NULL         | 英文タイトル                 |
+| content    | TEXT    | NOT NULL         | 英文本文                     |
+| source_url | TEXT    | UNIQUE, NOT NULL | 元記事・公式発表のURL        |
