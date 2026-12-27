@@ -81,7 +81,7 @@ Source: ニュース記事のURL
 | 定期実行       | Cloudflare Cron Triggers |
 | メッセージ配信 | LINE Messaging API       |
 | 生成AI         | Cloudflare Workers AI    |
-| ニュース取得   | RSS・公式発表            |
+| ニュース取得   | RSS（Global Voices）     |
 
 ## **8. 異常時の挙動**
 
@@ -111,13 +111,10 @@ Source: ニュース記事のURL
 
 | 項目                                 | 決定時期               |
 | ------------------------------------ | ---------------------- |
-| 具体的なニュース取得元・利用条件     | 技術調査時             |
-| ニュースの鮮度・重複排除             | 実装設計時             |
-| 生成AI API・モデル                   | 技術調査時             |
+| ニュースの鮮度                       | 実装設計時             |
+| 生成AIモデル（Workers AI）           | 実装設計時             |
 | 利用人数の上限・登録制限方法         | LINEの仕様・料金調査後 |
-| 英文生成タイミング                   | 実装設計時             |
 | 当日の英文が存在しない場合の初回配信 | 実装設計時             |
-| DBスキーマ                           | 実装設計時             |
 | API・Webhook設計                     | 実装設計時             |
 | ディレクトリ構成                     | 実装設計時             |
 
@@ -132,3 +129,13 @@ Source: ニュース記事のURL
 | title      | TEXT    | NOT NULL         | 英文タイトル                 |
 | content    | TEXT    | NOT NULL         | 英文本文                     |
 | source_url | TEXT    | UNIQUE, NOT NULL | 元記事・公式発表のURL        |
+
+## **12. 決定事項（技術・運用）**
+
+- **ニュース取得元**：Global Voices RSS（`https://globalvoices.org/feed/`）
+  - ライセンスは **CC BY**（出典明記により改変・再配布可）。
+  - 配信時は `Source:` に `Global Voices` と元記事URL（可能なら著者名 `<dc:creator>` も）を記載する。
+  - `<content:encoded>` に本文が含まれるためスクレイピングは行わない。HTMLタグ・画像キャプションを除去し、HTMLエンティティをデコードしたうえで、先頭 1,500〜2,500文字程度を Workers AI に渡す。
+- **定期配信フロー**：Cloudflare Cron Triggers で毎朝 8:00 JST（`0 23 * * *` UTC）に実行。
+  - `RSS取得 → 未配信記事のランダム選定 → Workers AIで英文生成 → D1保存 → LINE送信` の順で処理する。
+- **重複防止**：`message` テーブルの `date` と `source_url` に `UNIQUE` 制約を付ける。
