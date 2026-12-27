@@ -33,6 +33,9 @@ importers:
       cf:
         specifier: ^1.0.0-rc.9
         version: 1.4.0(@types/node@26.6.12)
+      drizzle-kit:
+        specifier: 1.0.0-rc.6
+        version: 1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@cloudflare/workers-types@5.20261217.1)(zod@4.6.6))
       typescript:
         specifier: ^7.0.2
         version: 7.1.2
@@ -783,6 +786,19 @@ packages:
 
   domutils@3.2.2:
     resolution: {integrity: sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==}
+
+  drizzle-kit@1.0.0-rc.6:
+    resolution: {integrity: sha512-UNwJcuwG8Iw/5M/aKmmzaX61OQgX+gj87MIEZE4J/2pSDCnQJHjhFhmPq8YNHAHnY81bbGsqiWxlyiybDD1E/g==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    hasBin: true
+    peerDependencies:
+      drizzle-orm: '>=1.0.0-rc.5'
+      oxc-parser: ^0.157.0
+    peerDependenciesMeta:
+      drizzle-orm:
+        optional: true
+      oxc-parser:
+        optional: true
 
   drizzle-orm@1.0.0-rc.6:
     resolution: {integrity: sha512-z/2UDIuD/IbA862MbficiLc0BZodaWoXqSrv3Opdi1k0lx5oK4iX+rayJ1RwHbwFvvDGJpVP2mTYwxefar1xEg==}
@@ -1757,6 +1773,10 @@ snapshots:
       dom-serializer: 2.0.0
       domelementtype: 2.3.0
       domhandler: 5.0.3
+
+  drizzle-kit@1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@cloudflare/workers-types@5.20261217.1)(zod@4.6.6)):
+    optionalDependencies:
+      drizzle-orm: 1.0.0-rc.6(@cloudflare/workers-types@5.20261217.1)(zod@4.6.6)
 
   drizzle-orm@1.0.0-rc.6(@cloudflare/workers-types@5.20261217.1)(zod@4.6.6):
     optionalDependencies:
