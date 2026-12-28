@@ -21,7 +21,7 @@ export const saveEnglishSentence = async (env: Env) => {
   try {
     const news = await fetchNews();
     if (news) {
-      const translated = await translate(news.content);
+      const translated = await translate(news.content, env);
       const db = drizzle(env.DB);
       const newMessage = {
         date: todayJST,

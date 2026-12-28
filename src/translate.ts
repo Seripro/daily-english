@@ -1,14 +1,23 @@
-export const translate = async (sentence: string): Promise<string> => {
-  const res = await fetch("http://localhost:5173/api/translate", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ sentence }),
+export const translate = async (
+  sentence: string,
+  env: Env,
+): Promise<string> => {
+  const response = await env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
+    messages: [
+      {
+        role: "system",
+        content:
+          "You are a Japanese-English translator. Please translate Japanese sentence to English. Return only the result without explanations.",
+      },
+      {
+        role: "user",
+        content: sentence,
+      },
+    ],
   });
-
-  if (!res.ok) {
-    throw new Error(`Failed to translate: ${res.status}`);
+  const content = response.choices[0].message.content;
+  if (!content) {
+    throw new Error("Translation returned empty content");
   }
-
-  const translated: string = await res.json();
-  return translated;
+  return content;
 };

@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import { translate } from "./translate";
 import {
   fetchNews,
   publishEnglishSentence,
@@ -19,20 +20,7 @@ app.get("/api/news", async (c) => {
 app.post("/api/translate", async (c) => {
   const { sentence } = await c.req.json<{ sentence: string }>();
   try {
-    const response = await c.env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
-      messages: [
-        {
-          role: "system",
-          content:
-            "You are a Japanese-English translator. Please translate Japanese sentence to English. Return only the result without explanations.",
-        },
-        {
-          role: "user",
-          content: sentence,
-        },
-      ],
-    });
-    const content = response.choices[0].message.content;
+    const content = await translate(sentence, c.env);
     return c.json(content);
   } catch (e) {
     console.error(e);
