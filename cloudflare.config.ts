@@ -1,4 +1,4 @@
-import { bindings, defineConfig } from "cf/config";
+import { bindings, defineConfig, triggers } from "cf/config";
 import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
 
 export default defineConfig({
@@ -16,5 +16,10 @@ export default defineConfig({
       AI: bindings.ai({ dev: { remote: true } }),
       LINE_CHANNEL_ACCESS_TOKEN: bindings.secret(),
     },
+    // cloudflare.config.ts
+    triggers: [
+      triggers.scheduled({ schedule: "55 23 * * *" }), // JST 8:55 保存
+      triggers.scheduled({ schedule: "0 0 * * *" }), // JST 9:00 送信
+    ],
   },
 });
