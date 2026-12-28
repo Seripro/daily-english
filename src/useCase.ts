@@ -33,7 +33,8 @@ export const saveEnglishSentence = async (env: Env) => {
     } else {
       throw new Error("News not found");
     }
-  } catch {
+  } catch (e) {
+    console.error("Failed to save English sentence:", e);
     throw new Error("Failed to save English sentence");
   }
 };
@@ -47,5 +48,20 @@ export const publishEnglishSentence = async (env: Env) => {
     .select()
     .from(messagesTable)
     .where(eq(messagesTable.date, todayJST));
-  await sendMessage(news[0].content, env.LINE_CHANNEL_ACCESS_TOKEN);
+  const row = news[0];
+  if (!row) {
+    throw new Error(`Message not found for date: ${todayJST}`);
+  }
+  const issueNumber = String(row.id).padStart(3, "0");
+  const message = [
+    `📰 DailyEnglish #${issueNumber}`,
+    "",
+    row.title,
+    "",
+    row.content,
+    "",
+    "Source: Global Voices",
+    row.source_url,
+  ].join("\n");
+  await sendMessage(message, env.LINE_CHANNEL_ACCESS_TOKEN);
 };
