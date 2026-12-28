@@ -1,8 +1,9 @@
 import { fetchGVNewsGateway } from "./gvGateway";
 import { translate } from "./translate";
-import { type Env } from "./index";
 import { drizzle } from "drizzle-orm/d1";
 import { messagesTable } from "./db/schema";
+import { sendMessage } from "./line";
+import { eq } from "drizzle-orm";
 
 export const fetchNews = async () => {
   try {
@@ -35,4 +36,16 @@ export const saveEnglishSentence = async (env: Env) => {
   } catch {
     throw new Error("Failed to save English sentence");
   }
+};
+
+export const publishEnglishSentence = async (env: Env) => {
+  const todayJST = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Asia/Tokyo",
+  }).format(new Date());
+  const db = drizzle(env.DB);
+  const news = await db
+    .select()
+    .from(messagesTable)
+    .where(eq(messagesTable.date, todayJST));
+  await sendMessage(news[0].content, env.LINE_CHANNEL_ACCESS_TOKEN);
 };
