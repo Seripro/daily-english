@@ -14,6 +14,7 @@ export default defineConfig({
       // MY_BUCKET: bindings.r2(),
       // MY_VAR: bindings.text('my-variable'),
       AI: bindings.ai({ dev: { remote: true } }),
+      LINE_CHANNEL_ACCESS_TOKEN: bindings.secret(),
     },
   },
 });
