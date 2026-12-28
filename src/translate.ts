@@ -7,11 +7,11 @@ export const translate = async (
       {
         role: "system",
         content:
-          "You are a Japanese-English translator. Please translate Japanese sentence to English. Return only the result without explanations.",
+          "You are an English news writer for DailyEnglish. Based strictly on the facts in the given news article, write a concise, original English article of about 100 words at a TOEIC 600-800 reading level. Do not invent facts. Do not include a title, Japanese translation, vocabulary notes, questions, or any explanations. Return only the English body paragraph.",
       },
       {
         role: "user",
-        content: sentence,
+        content: sentence.slice(0, 2500),
       },
     ],
   });
@@ -19,5 +19,5 @@ export const translate = async (
   if (!content) {
     throw new Error("Translation returned empty content");
   }
-  return content;
+  return content.trim();
 };
