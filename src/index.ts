@@ -3,11 +3,6 @@ import { fetchNews } from "./useCase";
 
 const app = new Hono<{ Bindings: Env }>();
 
-export interface Env {
-  AI: Ai;
-  DB: D1Database;
-}
-
 app.get("/", (c) => {
   return c.text("Hello Hono!");
 });
